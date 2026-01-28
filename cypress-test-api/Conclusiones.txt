@@ -1,0 +1,5 @@
+- La API de signup permite registrar usuarios correctamente.
+- Cuando el usuario ya existe, la API responde con errorMessage en el body.
+- Se mostro que la API de login devuelve el token como string plano.
+- Cypress permitió automatizar eficientemente los escenarios REST.
+- La automatización facilita la ejecución de pruebas de regresión rápidas.

@@ -1,0 +1,162 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 4,
+    "passes": 4,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-01-26T16:45:12.615Z",
+    "end": "2026-01-26T16:45:14.367Z",
+    "duration": 1752,
+    "testsRegistered": 4,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "029e69f3-c20f-42b0-9bd2-74e68c390be2",
+      "title": "",
+      "fullFile": "cypress\\e2e\\api\\auth.cy.ts",
+      "file": "cypress\\e2e\\api\\auth.cy.ts",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "6c04d284-8ea3-44cc-b22b-f86162fbb081",
+          "title": "API Demoblaze - Auth",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Crear nuevo usuario",
+              "fullTitle": "API Demoblaze - Auth Crear nuevo usuario",
+              "timedOut": null,
+              "duration": 899,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.request('POST', \"\".concat(baseUrl, \"/signup\"), {\n    username: user,\n    password: password\n}).then(function (res) {\n    (0, chai_1.expect)(res.status).to.eq(200);\n    cy.task('saveResponse', {\n        filename: 'signup_success.json',\n        data: res.body\n    });\n});",
+              "err": {},
+              "uuid": "a232cd1c-40fe-463c-8291-7859164ed2ad",
+              "parentUUID": "6c04d284-8ea3-44cc-b22b-f86162fbb081",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Crear usuario existente",
+              "fullTitle": "API Demoblaze - Auth Crear usuario existente",
+              "timedOut": null,
+              "duration": 244,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.request({\n    method: 'POST',\n    url: \"\".concat(baseUrl, \"/signup\"),\n    body: { username: user, password: password },\n    failOnStatusCode: false\n}).then(function (res) {\n    (0, chai_1.expect)(res.status).to.eq(200);\n    (0, chai_1.expect)(res.body.errorMessage).to.exist;\n    cy.task('saveResponse', {\n        filename: 'signup_existing.json',\n        data: res.body\n    });\n});",
+              "err": {},
+              "uuid": "c34f2fac-216e-4249-a310-b64c61266e34",
+              "parentUUID": "6c04d284-8ea3-44cc-b22b-f86162fbb081",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Login correcto",
+              "fullTitle": "API Demoblaze - Auth Login correcto",
+              "timedOut": null,
+              "duration": 279,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.request('POST', \"\".concat(baseUrl, \"/login\"), {\n    username: user,\n    password: password\n}).then(function (res) {\n    (0, chai_1.expect)(res.status).to.eq(200);\n    (0, chai_1.expect)(res.body).to.contain('Auth_token');\n    cy.task('saveResponse', {\n        filename: 'login_success.json',\n        data: res.body\n    });\n});",
+              "err": {},
+              "uuid": "6ba830ee-9577-4edf-b029-ca1bf429f112",
+              "parentUUID": "6c04d284-8ea3-44cc-b22b-f86162fbb081",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Login incorrecto",
+              "fullTitle": "API Demoblaze - Auth Login incorrecto",
+              "timedOut": null,
+              "duration": 244,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.request({\n    method: 'POST',\n    url: \"\".concat(baseUrl, \"/login\"),\n    body: { username: user, password: 'wrong' },\n    failOnStatusCode: false\n}).then(function (res) {\n    (0, chai_1.expect)(res.status).to.eq(200);\n    (0, chai_1.expect)(res.body.errorMessage).to.exist;\n    cy.task('saveResponse', {\n        filename: 'login_fail.json',\n        data: res.body\n    });\n});",
+              "err": {},
+              "uuid": "26760321-89c8-47af-9628-c20841a3ee21",
+              "parentUUID": "6c04d284-8ea3-44cc-b22b-f86162fbb081",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "a232cd1c-40fe-463c-8291-7859164ed2ad",
+            "c34f2fac-216e-4249-a310-b64c61266e34",
+            "6ba830ee-9577-4edf-b029-ca1bf429f112",
+            "26760321-89c8-47af-9628-c20841a3ee21"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 1666,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": true,
+        "json": true
+      },
+      "version": "6.3.2"
+    }
+  }
+}
